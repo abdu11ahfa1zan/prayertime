@@ -30,4 +30,4 @@ if(now_t < zuhr_t):
     subprocess.run(['notify-send', "Prayer Reminder" "It is time for Zuhr"])
 
 
-#-----------NOTE: this is not finished in the slightest i am still doing it"
+#-----------NOTE: this is not finished in the slightest i am still doing it1"
