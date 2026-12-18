@@ -25,20 +25,30 @@ ishatime = resulti.stdout.strip()
 isha_t = datetime.strptime(ishatime, "%I:%M %p").time()
 
 
+# comaaaaaaaaands
+fajr = f'echo "notify-send \'Time for prayer\'" | at {fajr_t}'
+zuhr = f'echo "notify-send \'Time for prayer\'" | at {zuhr_t}'
+asr = f'echo "notify-send \'Time for prayer\'" | at {asr_t}'
+maghrib = f'echo "notify-send \'Time for prayer\'" | at {maghrib_t}'
+isha = f'echo "notify-send \'Time for prayer\'" | at {isha_t}'
+
+
+
+
 if(now_t < fajr_t):
-    subprocess.run(['notify-send', "Prayer Reminder", "It is time for Fajr"])
+    subprocess.run(fajr, shell=True)
 
 if(now_t < zuhr_t):
-    subprocess.run(['notify-send', "Prayer Reminder", "It is time for Zuhr"])
+    subprocess.run(zuhr, shell=True)
 
 if(now_t < asr_t):
-    subprocess.run(['notify-send', "Prayer Reminder", "It is time for Asr"])
+    subprocess.run(asr, shell=True)
 
 if(now_t < maghrib_t):
-     subprocess.run(['notify-send', "Prayer Reminder", "It is time for Maghrib"])
+     subprocess.run(maghrib, shell=True)
 
-if(now_t > isha_t):
-    subprocess.run(['notify-send', "Prayer Reminder", "It is time for Isha"])
+if(now_t < isha_t):
+    subprocess.run(isha, shell=True)
 
 sys.exit()
 
