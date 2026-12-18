@@ -1,4 +1,5 @@
 import subprocess
+import sys
 from datetime import datetime
 
 now_t = datetime.now().time()
@@ -24,10 +25,26 @@ ishatime = resulti.stdout.strip()
 isha_t = datetime.strptime(ishatime, "%I:%M %p").time()
 
 
-if(now_t < fajr_t): 
-    subprocess.run(['notify-send', "Prayer Reminder" "It is time for Fajr"])
-if(now_t < zuhr_t): 
-    subprocess.run(['notify-send', "Prayer Reminder" "It is time for Zuhr"])
+if(now_t < fajr_t):
+    subprocess.run(['notify-send', "Prayer Reminder", "It is time for Fajr"])
+
+if(now_t < zuhr_t):
+    subprocess.run(['notify-send', "Prayer Reminder", "It is time for Zuhr"])
+
+if(now_t < asr_t):
+    subprocess.run(['notify-send', "Prayer Reminder", "It is time for Asr"])
+
+if(now_t < maghrib_t):
+     subprocess.run(['notify-send', "Prayer Reminder", "It is time for Maghrib"])
+
+if(now_t > isha_t):
+    subprocess.run(['notify-send', "Prayer Reminder", "It is time for Isha"])
+
+sys.exit()
+
+
+
+
 
 
 #-----------NOTE: this is not finished in the slightest i am still doing it1"
